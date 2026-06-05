@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>18 · Unlisted Options — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+</head>
+<body class="view-mode pastel" data-page="18-unlisted-options">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">18 · UNLISTED OPTIONS</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+    <button id="editBtn" onclick="toggleEdit()">✎ Edit Mode</button>
+    <button onclick="window.print()">🖨 Print</button>
+    <button onclick="saveLocal()">💾 Save</button>
+    <button onclick="resetAll()" title="Restore defaults">↺</button>
+  </div>
+</div>
+
+<section>
+  <div class="section-head"><h2>18 · Unlisted Options</h2><span class="src">All options from Centricity Reckoner — May 2026 · Slides 64–68</span></div>
+
+  <!-- ===== Search bar ===== -->
+  <div class="pms-search-wrap no-print" style="margin:6px 0 14px 0">
+    <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--lgrey);border-left:5px solid var(--gold);padding:10px 14px;border-radius:2px">
+      <span style="font-size:18px;color:var(--gold)">🔍</span>
+      <input id="pmsSearch" type="text" placeholder="Type an unlisted name to see options — e.g. 'SBI', 'Orbis', 'PPFAS', 'Goodluck', 'ESDS', 'pre-IPO', 'defence' ..." style="flex:1;border:none;outline:none;font-family:Cambria;font-size:14px;background:transparent;color:#000;padding:4px 0"/>
+      <span id="pmsSearchCount" style="font-size:11px;color:#555;letter-spacing:0.5px"></span>
+      <button onclick="document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px">Clear</button>
+    </div>
+  </div>
+
+  <!-- ===== Checkbox filter (hidden until search matches) ===== -->
+  <div id="pmsChecks" class="pms-checks no-print" style="display:none;margin:0 0 18px 0;background:#FAFAFA;border:1px solid var(--lgrey);padding:12px 16px;border-radius:2px">
+    <div style="font-size:11px;font-weight:bold;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Tick to view this idea</div>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+
+      <label class="pms-check-label" data-name="sbi-amc" data-search="sbi amc fund management asset management amundi joint venture financial services pre-ipo">
+        <input type="checkbox" class="pms-check" data-name="sbi-amc" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>SBI AMC</b> <span class="muted" style="font-size:11px">(Asset Management · Pre-IPO)</span></span>
+      </label>
+
+      <label class="pms-check-label" data-name="orbis" data-search="orbis financial corporation custody fund accounting clearing share transfer agent pre-ipo">
+        <input type="checkbox" class="pms-check" data-name="orbis" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>Orbis Financial</b> <span class="muted" style="font-size:11px">(Financial Services · Pre-IPO)</span></span>
+      </label>
+
+      <label class="pms-check-label" data-name="ppfas" data-search="ppfas parag parikh financial advisory services pms mutual fund flexi-cap aum pre-ipo">
+        <input type="checkbox" class="pms-check" data-name="ppfas" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>Parag Parikh Financial Advisory Services (PPFAS)</b> <span class="muted" style="font-size:11px">(AMC · Pre-IPO)</span></span>
+      </label>
+
+      <label class="pms-check-label" data-name="goodluck" data-search="goodluck defence aerospace artillery shell india ltd manufacturing fy28 fy26 fy27 pre-ipo">
+        <input type="checkbox" class="pms-check" data-name="goodluck" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>Goodluck Defence &amp; Aerospace</b> <span class="muted" style="font-size:11px">(Defence Manufacturing · Pre-IPO)</span></span>
+      </label>
+
+      <label class="pms-check-label" data-name="esds" data-search="esds software solution piyush somani nashik mumbai cloud data center web hosting msme pre-ipo">
+        <input type="checkbox" class="pms-check" data-name="esds" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>ESDS Software Solution</b> <span class="muted" style="font-size:11px">(Cloud / Data Centre · Pre-IPO)</span></span>
+      </label>
+
+      <button onclick="document.querySelectorAll('.pms-check').forEach(c=>c.checked=false);document.getElementById('pmsSearch').value='';filterPms();" style="margin-left:auto;background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 12px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px;letter-spacing:0.5px">Clear all</button>
+    </div>
+    <div style="font-size:10.5px;color:#666;margin-top:8px">Tick the box next to a name to view that unlisted idea. Clearing the search will hide this panel again.</div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+
+    <div class="card pms-card" data-name="sbi-amc" data-pms="sbi amc fund management asset management amundi joint venture state bank india branches investor service centers pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-sbi-amc.png" alt="SBI AMC — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="orbis" data-pms="orbis financial corporation custody fund accounting clearing commodity equity derivatives share transfer agency pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-orbis.png" alt="Orbis Financial Corporation — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="ppfas" data-pms="ppfas parag parikh financial advisory services portfolio management mutual fund flexi-cap aum 1 lakh crore founded 1992 pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-ppfas.png" alt="Parag Parikh Financial Advisory Services (PPFAS) — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="goodluck" data-pms="goodluck defence aerospace artillery shell india ltd manufacturing fy28 fy26 fy27 precision steel fabrication indigenous defence pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-goodluck.png" alt="Goodluck Defence &amp; Aerospace — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="esds" data-pms="esds software solution piyush somani nashik mumbai cloud data center web hosting msme l&amp;t edf tech mahindra stpi cert-in pfc pre-ipo" style="padding:0;border-top:none">
+      <img src="reckoner-unlisted-esds.png" alt="ESDS Software Solution — Unlisted Equity, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+  </div>
+
+  <div id="pmsNoResults" style="display:none;text-align:center;padding:30px;color:#888;font-style:italic">No unlisted option matches that search. Try a broader term or clear the filter.</div>
+
+  <div class="footer-src">Source: Centricity Investment Reckoner — May 2026 · Slides 64–68 · ARN 189274 · Investments in unlisted securities are subject to liquidity, valuation and regulatory risks. Past performance is not indicative of future returns.</div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>Monthly Partner Engagement Dashboard · Confidential · For Internal &amp; Partner Use Only</div>
+  <div style="margin-top:6px">This dashboard is informational. Investment products carry market risks; please read all scheme-related documents carefully. Past performance is not indicative of future returns. Centricity Financial Distribution Pvt. Ltd. · ARN 189274.</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+function filterPms(){
+  const q = (document.getElementById('pmsSearch').value || '').toLowerCase().trim();
+  const panel = document.getElementById('pmsChecks');
+  const labels = document.querySelectorAll('.pms-check-label');
+  const cards = document.querySelectorAll('.pms-card');
+
+  let labelMatches = 0;
+  labels.forEach(l=>{
+    const hay = (l.dataset.search || '') + ' ' + l.textContent.toLowerCase();
+    const show = q && hay.includes(q);
+    l.style.display = show ? '' : 'none';
+    if(show) labelMatches++;
+    if(!show){
+      const cb = l.querySelector('input.pms-check');
+      if(cb) cb.checked = false;
+    }
+  });
+
+  panel.style.display = (q && labelMatches > 0) ? '' : 'none';
+
+  const ticked = Array.from(document.querySelectorAll('.pms-check:checked')).map(c=>c.dataset.name);
+  let visible = 0;
+  cards.forEach(c=>{
+    const show = ticked.includes(c.dataset.name);
+    c.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+
+  const count = document.getElementById('pmsSearchCount');
+  if(count){
+    if(!q){ count.textContent = 'Type a name to start'; }
+    else if(labelMatches === 0){ count.textContent = 'No option matches'; }
+    else if(ticked.length === 0){ count.textContent = labelMatches + ' option(s) — tick to view'; }
+    else { count.textContent = visible + ' showing'; }
+  }
+  const empty = document.getElementById('pmsNoResults');
+  if(empty){
+    if(!q){
+      empty.style.display = 'block';
+      empty.textContent = '↑ Type an unlisted name in the search bar above to see your options.';
+    } else if(labelMatches === 0){
+      empty.style.display = 'block';
+      empty.textContent = 'No unlisted option matches "' + q + '". Try a different search term.';
+    } else if(ticked.length === 0){
+      empty.style.display = 'block';
+      empty.textContent = '↑ Tick the box next to the name to view its details.';
+    } else {
+      empty.style.display = 'none';
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const s = document.getElementById('pmsSearch');
+  if(s) s.addEventListener('input', filterPms);
+  document.querySelectorAll('.pms-check').forEach(c=>c.addEventListener('change', filterPms));
+  filterPms();
+});
+</script>
+</body>
+</html>

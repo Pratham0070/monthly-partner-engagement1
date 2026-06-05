@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>12 · Cat II Debt AIFs — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+</head>
+<body class="view-mode pastel" data-page="12-cat2-debt-aifs">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">12 · CAT II DEBT AIFs</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+    <button id="editBtn" onclick="toggleEdit()">✎ Edit Mode</button>
+    <button onclick="window.print()">🖨 Print</button>
+    <button onclick="saveLocal()">💾 Save</button>
+    <button onclick="resetAll()" title="Restore defaults">↺</button>
+  </div>
+</div>
+
+<section>
+  <div class="section-head"><h2>12 · Focused Category II Debt AIFs</h2><span class="src">All options from Centricity Reckoner — May 2026 · Slides 84–89</span></div>
+
+  <div class="pms-search-wrap no-print" style="margin:6px 0 14px 0">
+    <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--lgrey);border-left:5px solid var(--gold);padding:10px 14px;border-radius:2px">
+      <span style="font-size:18px;color:var(--gold)">🔍</span>
+      <input id="pmsSearch" type="text" placeholder="Type a fund name — e.g. 'Mosaic', 'Neo', 'InCred', 'Sundaram', 'UTI' ..." style="flex:1;border:none;outline:none;font-family:Cambria;font-size:14px;background:transparent;color:#000;padding:4px 0"/>
+      <span id="pmsSearchCount" style="font-size:11px;color:#555;letter-spacing:0.5px"></span>
+      <button onclick="document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px">Clear</button>
+    </div>
+  </div>
+
+  <div id="pmsChecks" class="pms-checks no-print" style="display:none;margin:0 0 18px 0;background:#FAFAFA;border:1px solid var(--lgrey);padding:12px 16px;border-radius:2px">
+    <div style="font-size:11px;font-weight:bold;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Tick to view this Cat II Debt AIF</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px 18px;align-items:center">
+      <label class="pms-check-label" data-name="mosaic" data-search="mosaic multiyield fund series i cat ii medium long secured"><input type="checkbox" class="pms-check" data-name="mosaic" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Mosaic Multiyield Fund Series I</b></span></label>
+      <label class="pms-check-label" data-name="uti-structured" data-search="uti structured debt fund series iv cat ii medium long"><input type="checkbox" class="pms-check" data-name="uti-structured" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>UTI Structured Debt Fund Series IV</b></span></label>
+      <label class="pms-check-label" data-name="neo-special" data-search="neo special credit opportunities fund ii iia cat ii secured high yield"><input type="checkbox" class="pms-check" data-name="neo-special" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Neo Special Credit Opp Fund II/IIA</b></span></label>
+      <label class="pms-check-label" data-name="neo-infra" data-search="neo infra income opportunities fund ii cat ii infrastructure roads solar"><input type="checkbox" class="pms-check" data-name="neo-infra" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Neo Infra Income Opp Fund II</b></span></label>
+      <label class="pms-check-label" data-name="incred-credit" data-search="incred credit opportunities fund iii cat ii performing credit"><input type="checkbox" class="pms-check" data-name="incred-credit" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>InCred Credit Opportunities Fund III</b></span></label>
+      <label class="pms-check-label" data-name="sundaram-pco" data-search="sundaram performing credit opportunities fund i cat ii high yielding debentures mezzanine"><input type="checkbox" class="pms-check" data-name="sundaram-pco" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Sundaram Performing Credit Opp Fund I</b></span></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px">
+      <button onclick="document.querySelectorAll('.pms-check').forEach(c=>c.checked=false);document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 12px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px;letter-spacing:0.5px">Clear all</button>
+    </div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+    <div class="card pms-card" data-name="mosaic" data-pms="mosaic"><img src="reckoner-cat2debt-mosaic-multiyield-series-i.png" alt="Mosaic Multiyield Fund Series I" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="uti-structured" data-pms="uti structured"><img src="reckoner-cat2debt-uti-structured-debt-iv.png" alt="UTI Structured Debt Fund Series IV" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="neo-special" data-pms="neo special credit"><img src="reckoner-cat2debt-neo-special-credit-ii.png" alt="Neo Special Credit Opportunities Fund II/IIA" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="neo-infra" data-pms="neo infra income"><img src="reckoner-cat2debt-neo-infra-income-ii.png" alt="Neo Infra Income Opportunities Fund II" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="incred-credit" data-pms="incred credit opportunities"><img src="reckoner-cat2debt-incred-credit-opp-iii.png" alt="InCred Credit Opportunities Fund III" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="sundaram-pco" data-pms="sundaram performing credit"><img src="reckoner-cat2debt-sundaram-performing-credit.png" alt="Sundaram Performing Credit Opportunities Fund I" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+  </div>
+
+  <div id="pmsNoResults" style="display:none;text-align:center;padding:30px;color:#888;font-style:italic"></div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>Monthly Partner Engagement Dashboard · Confidential · For Internal & Partner Use Only</div>
+  <div style="margin-top:6px">This dashboard is informational. Investment products carry market risks; please read all scheme-related documents carefully. Past performance is not indicative of future returns. Centricity Financial Distribution Pvt. Ltd. · ARN 189274.</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+function filterPms(){
+  const q = (document.getElementById('pmsSearch').value || '').toLowerCase().trim();
+  const panel = document.getElementById('pmsChecks');
+  const labels = document.querySelectorAll('.pms-check-label');
+  const cards = document.querySelectorAll('.pms-card');
+  let labelMatches = 0;
+  labels.forEach(l=>{
+    const hay = (l.dataset.search || '') + ' ' + l.textContent.toLowerCase();
+    const show = q && hay.includes(q);
+    l.style.display = show ? '' : 'none';
+    if(show) labelMatches++;
+    if(!show){ const cb=l.querySelector('input.pms-check'); if(cb) cb.checked=false; }
+  });
+  panel.style.display = (q && labelMatches > 0) ? '' : 'none';
+  const ticked = Array.from(document.querySelectorAll('.pms-check:checked')).map(c=>c.dataset.name);
+  let visible = 0;
+  cards.forEach(c=>{ const show = ticked.includes(c.dataset.name); c.style.display = show?'':'none'; if(show) visible++; });
+  const count = document.getElementById('pmsSearchCount');
+  if(count){
+    if(!q) count.textContent='Type a name to start';
+    else if(labelMatches===0) count.textContent='No fund matches';
+    else if(ticked.length===0) count.textContent=labelMatches+' option(s) — tick to view';
+    else count.textContent=visible+' showing';
+  }
+  const empty = document.getElementById('pmsNoResults');
+  if(empty){
+    if(!q){ empty.style.display='block'; empty.textContent='↑ Type a fund name in the search bar above to see your options.'; }
+    else if(labelMatches===0){ empty.style.display='block'; empty.textContent='No Cat II Debt AIF matches "'+q+'". Try a different search term.'; }
+    else if(ticked.length===0){ empty.style.display='block'; empty.textContent='↑ Tick the box next to the fund name to view its reckoner slide.'; }
+    else empty.style.display='none';
+  }
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const s=document.getElementById('pmsSearch'); if(s) s.addEventListener('input', filterPms);
+  document.querySelectorAll('.pms-check').forEach(c=>c.addEventListener('change', filterPms));
+  // Also wire labels (needed because labels carry data-search)
+  document.querySelectorAll('.pms-check-label').forEach(l=>{ l.style.cssText += 'display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px'; });
+  filterPms();
+});
+</script>
+</body>
+</html>

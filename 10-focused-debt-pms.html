@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>10 · Focused Debt PMS — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+</head>
+<body class="view-mode pastel" data-page="10-focused-debt-pms">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">10 · FOCUSED DEBT PMS</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+    <button id="editBtn" onclick="toggleEdit()">✎ Edit Mode</button>
+    <button onclick="window.print()">🖨 Print</button>
+    <button onclick="saveLocal()">💾 Save</button>
+    <button onclick="resetAll()" title="Restore defaults">↺</button>
+  </div>
+</div>
+
+<section>
+  <div class="section-head"><h2>10 · Focused Debt PMS</h2><span class="src">All options from Centricity Reckoner — May 2026 · Performance as on 30-Apr-2026</span></div>
+
+  <!-- ===== Search bar ===== -->
+  <div class="pms-search-wrap no-print" style="margin:6px 0 14px 0">
+    <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--lgrey);border-left:5px solid var(--gold);padding:10px 14px;border-radius:2px">
+      <span style="font-size:18px;color:var(--gold)">🔍</span>
+      <input id="pmsSearch" type="text" placeholder="Type a PMS name to see options — e.g. 'Neo', 'Phillip', 'Sundaram', 'short term', 'medium' ..." style="flex:1;border:none;outline:none;font-family:Cambria;font-size:14px;background:transparent;color:#000;padding:4px 0"/>
+      <span id="pmsSearchCount" style="font-size:11px;color:#555;letter-spacing:0.5px"></span>
+      <button onclick="document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px">Clear</button>
+    </div>
+  </div>
+
+  <!-- ===== Checkbox filter (hidden until search matches) ===== -->
+  <div id="pmsChecks" class="pms-checks no-print" style="display:none;margin:0 0 18px 0;background:#FAFAFA;border:1px solid var(--lgrey);padding:12px 16px;border-radius:2px">
+    <div style="font-size:11px;font-weight:bold;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Tick to view this strategy</div>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center">
+      <label class="pms-check-label" data-name="neo" data-search="neo yield enhancer short term" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+        <input type="checkbox" class="pms-check" data-name="neo" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>Neo Yield Enhancer</b> <span class="muted" style="font-size:11px">(Short Term)</span></span>
+      </label>
+      <label class="pms-check-label" data-name="phillip" data-search="phillip conservative credit portfolio medium term" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+        <input type="checkbox" class="pms-check" data-name="phillip" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>Phillip Conservative Credit Portfolio</b> <span class="muted" style="font-size:11px">(Medium Term)</span></span>
+      </label>
+      <label class="pms-check-label" data-name="sundaram" data-search="sundaram first f.i.r.s.t debt pms medium long term" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+        <input type="checkbox" class="pms-check" data-name="sundaram" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/>
+        <span><b>Sundaram F.I.R.S.T. Debt PMS</b> <span class="muted" style="font-size:11px">(Medium–Long Term)</span></span>
+      </label>
+      <button onclick="document.querySelectorAll('.pms-check').forEach(c=>c.checked=false);document.getElementById('pmsSearch').value='';filterPms();" style="margin-left:auto;background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 12px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px;letter-spacing:0.5px">Clear all</button>
+    </div>
+    <div style="font-size:10.5px;color:#666;margin-top:8px">Tick the box next to a name to view that PMS strategy. Clearing the search will hide this panel again.</div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+
+    <div class="card pms-card" data-name="neo" data-pms="neo yield enhancer short term nbfc aaa a- liquidity quarterly 10.50 11.50 gross alpha 1500" style="padding:0;border-top:none">
+      <img src="reckoner-pms-neo-yield-enhancer.png" alt="Neo Yield Enhancer — Debt PMS Short Term, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="phillip" data-pms="phillip conservative credit portfolio medium term aa secured 10 10.50 ytm vaibhav singhal monthly 102 cr growth regular income" style="padding:0;border-top:none">
+      <img src="reckoner-pms-phillip-conservative.png" alt="Phillip Conservative Credit Portfolio — Debt PMS Medium Term, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+    <div class="card pms-card" data-name="sundaram" data-pms="sundaram first f.i.r.s.t debt pms medium long term aaa bbb conservative moderate aggressive 9 10 12 ytm 78 50 lakhs 2.5 3 years duration" style="padding:0;border-top:none">
+      <img src="reckoner-pms-sundaram-first.png" alt="Sundaram F.I.R.S.T. Debt PMS — Medium–Long Term, as per Centricity Reckoner May 2026" style="width:100%;height:auto;display:block;border-radius:2px"/>
+    </div>
+
+  </div>
+
+  <div id="pmsNoResults" style="display:none;text-align:center;padding:30px;color:#888;font-style:italic">No Debt PMS option matches that search. Try a broader term or clear the filter.</div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>Monthly Partner Engagement Dashboard · Confidential · For Internal & Partner Use Only</div>
+  <div style="margin-top:6px">This dashboard is informational. Investment products carry market risks; please read all scheme-related documents carefully. Past performance is not indicative of future returns. Centricity Financial Distribution Pvt. Ltd. · ARN 189274.</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+function filterPms(){
+  const q = (document.getElementById('pmsSearch').value || '').toLowerCase().trim();
+  const panel = document.getElementById('pmsChecks');
+  const labels = document.querySelectorAll('.pms-check-label');
+  const cards = document.querySelectorAll('.pms-card');
+
+  // ---- 1) Filter which checkbox labels are visible based on the search query
+  let labelMatches = 0;
+  labels.forEach(l=>{
+    const hay = (l.dataset.search || '') + ' ' + l.textContent.toLowerCase();
+    const show = q && hay.includes(q);
+    l.style.display = show ? '' : 'none';
+    if(show) labelMatches++;
+    // If a label gets hidden, also untick its checkbox (so its card hides too)
+    if(!show){
+      const cb = l.querySelector('input.pms-check');
+      if(cb) cb.checked = false;
+    }
+  });
+
+  // ---- 2) Show the panel only when at least one label matches
+  panel.style.display = (q && labelMatches > 0) ? '' : 'none';
+
+  // ---- 3) Cards visible ONLY for ticked (and still-visible) checkboxes
+  const ticked = Array.from(document.querySelectorAll('.pms-check:checked')).map(c=>c.dataset.name);
+  let visible = 0;
+  cards.forEach(c=>{
+    const show = ticked.includes(c.dataset.name);
+    c.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+
+  // ---- 4) Counter + empty-state messaging
+  const count = document.getElementById('pmsSearchCount');
+  if(count){
+    if(!q){ count.textContent = 'Type a name to start'; }
+    else if(labelMatches === 0){ count.textContent = 'No PMS matches'; }
+    else if(ticked.length === 0){ count.textContent = labelMatches + ' option(s) — tick to view'; }
+    else { count.textContent = visible + ' showing'; }
+  }
+  const empty = document.getElementById('pmsNoResults');
+  if(empty){
+    if(!q){
+      empty.style.display = 'block';
+      empty.textContent = '↑ Type a PMS name in the search bar above to see your options.';
+    } else if(labelMatches === 0){
+      empty.style.display = 'block';
+      empty.textContent = 'No PMS option matches "' + q + '". Try a different search term.';
+    } else if(ticked.length === 0){
+      empty.style.display = 'block';
+      empty.textContent = '↑ Tick the box next to the PMS name to view its details.';
+    } else {
+      empty.style.display = 'none';
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const s = document.getElementById('pmsSearch');
+  if(s) s.addEventListener('input', filterPms);
+  document.querySelectorAll('.pms-check').forEach(c=>c.addEventListener('change', filterPms));
+  filterPms();
+});
+</script>
+</body>
+</html>

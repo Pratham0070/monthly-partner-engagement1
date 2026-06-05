@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>01 · Market Outlook — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+</head>
+<body class="view-mode pastel" data-page="01-market-outlook">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">01 · MARKET OUTLOOK</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+    <button id="editBtn" onclick="toggleEdit()">✎ Edit Mode</button>
+    <button onclick="window.print()">🖨 Print</button>
+    <button onclick="saveLocal()">💾 Save</button>
+    <button onclick="resetAll()" title="Restore defaults">↺</button>
+  </div>
+</div>
+
+<section>
+  <div class="section-head"><h2>01 · Market Outlook & Macro Snapshot</h2><span class="src">Sources: AMFI · RBI · SEBI · APMI · Mint · Financial Express</span></div>
+
+  <div class="kpi-row compact-12">
+    <div class="kpi"><div class="lbl">10Y G-Sec</div><div class="val"><span contenteditable="true">7.10</span>%</div><div class="sub">Prev <span contenteditable="true">7.12</span>%</div></div>
+    <div class="kpi"><div class="lbl">CPI</div><div class="val"><span contenteditable="true">3.48</span>%</div><div class="sub">Apr · prev <span contenteditable="true">3.40</span>%</div></div>
+    <div class="kpi"><div class="lbl">Repo Rate</div><div class="val"><span contenteditable="true">5.25</span>%</div><div class="sub"><span contenteditable="true">Neutral</span></div></div>
+    <div class="kpi"><div class="lbl">GDP (FY27)</div><div class="val"><span contenteditable="true">6.9</span>%</div><div class="sub">RBI projection</div></div>
+    <div class="kpi"><div class="lbl">Forex Res.</div><div class="val">$<span contenteditable="true">681</span>B</div><div class="sub">Prev $<span contenteditable="true">689</span>B</div></div>
+    <div class="kpi"><div class="lbl">Mfg PMI</div><div class="val"><span contenteditable="true">54.3</span></div><div class="sub">May · prev <span contenteditable="true">54.7</span></div></div>
+    <div class="kpi"><div class="lbl">GST (Apr)</div><div class="val">₹<span contenteditable="true">2.43</span>L Cr</div><div class="sub">+8.7% YoY</div></div>
+    <div class="kpi"><div class="lbl">Per Capita</div><div class="val">₹<span contenteditable="true">2.65</span>L</div><div class="sub">Prev ₹<span contenteditable="true">2.52</span>L</div></div>
+    <div class="kpi"><div class="lbl">Brent Crude</div><div class="val">$<span contenteditable="true">91.20</span></div><div class="sub">per barrel · 29-May</div></div>
+    <div class="kpi"><div class="lbl">Gold 24K</div><div class="val">₹<span contenteditable="true">1.56</span>L</div><div class="sub">per 10g · 01-Jun</div></div>
+    <div class="kpi"><div class="lbl">Silver</div><div class="val">₹<span contenteditable="true">2.80</span>L</div><div class="sub">per kg · 01-Jun</div></div>
+    <div class="kpi"><div class="lbl">Nifty 50</div><div class="val"><span contenteditable="true">23,719</span></div><div class="sub">Close 22-May</div></div>
+  </div>
+
+  <h3>Geopolitical & Macro Drivers</h3>
+  <div class="grid-3">
+    <div class="card"><h4>India–US Trade Talks</h4><p contenteditable="true">Ongoing dialogue around tariffs and tech transfer; outcome remains pivotal for IT services and pharma exports.</p></div>
+    <div class="card"><h4>Weak Monsoon Outlook (El Niño)</h4><p contenteditable="true">Below-normal monsoon probability flagged. Watch rural consumption, agri inputs, FMCG rural mix.</p></div>
+    <div class="card"><h4>India–EU FTA</h4><p contenteditable="true">"Mother of all deals" — auto, dairy, IP at the center. Potential medium-term tailwind for export-led manufacturing.</p></div>
+    <div class="card"><h4>Middle East / Oil Risk</h4><p contenteditable="true">Fragile ceasefire keeps crude event-driven. Every $10 move on Brent is a meaningful CAD / inflation lever for India.</p></div>
+    <div class="card"><h4>FII Outflows & Rupee</h4><p contenteditable="true">FII selling pressure persists; DII and SIP flows offsetting. Rupee tracking dollar strength.</p></div>
+    <div class="card"><h4>Defense Spending Surge</h4><p contenteditable="true">India–Pakistan stand-off aftermath driving defense capex. Listed defense PSUs in focus.</p></div>
+  </div>
+
+  <h3 style="margin-top:24px">Outlook by Asset Class</h3>
+  <div class="grid-3">
+    <div class="card-tan"><h4>Equity</h4><p contenteditable="true">DIIs and domestic retail SIPs continue to offset FII outflows. Large- and small-cap valuations normalizing. Selective opportunities in financials (sentiment-driven P/E compression) and industrials (capex tailwind). Earnings growth is the swing factor for the next leg.</p></div>
+    <div class="card-tan"><h4>Debt</h4><p contenteditable="true">Yield curve remains steep — short rates stable post RBI's neutral pause; long-end yields sticky on inflation and fiscal worries. Expect curve to remain steep at the ends. Globally elevated yields keep volatility alive.</p></div>
+    <div class="card-tan"><h4>Commodities</h4><p contenteditable="true"><b>Crude:</b> Brent at ~$91.20/bbl — down ~17% over May to a six-week low on a US-Iran ceasefire extension easing Strait of Hormuz risk; still event-driven with CAD / inflation lever active. <b>Gold:</b> ₹1.56 L per 10g — modest cool-off from ₹1.59 L last week; hedge bid intact, central-bank demand (China-led) supports medium-term upside. <b>Silver:</b> ₹2.80 L per kg — range-bound; weak global growth pressure offset by industrial demand.</p></div>
+  </div>
+  <div class="footer-src">Sources: RBI · MoSPI · AMFI · S&P Global · GST Network · Trading Economics · Screener · Trendlyne · 01-Jun-2026 (auto-refreshed)</div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>Monthly Partner Engagement Dashboard · Confidential · For Internal & Partner Use Only</div>
+  <div style="margin-top:6px">This dashboard is informational. Investment products carry market risks; please read all scheme-related documents carefully. Past performance is not indicative of future returns. Centricity Financial Distribution Pvt. Ltd. · ARN 189274.</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+</body>
+</html>

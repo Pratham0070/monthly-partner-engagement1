@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>14 · Cat III Equity AIFs — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+</head>
+<body class="view-mode pastel" data-page="14-cat3-equity-aifs">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">14 · CAT III EQUITY AIFs</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+    <button id="editBtn" onclick="toggleEdit()">✎ Edit Mode</button>
+    <button onclick="window.print()">🖨 Print</button>
+    <button onclick="saveLocal()">💾 Save</button>
+    <button onclick="resetAll()" title="Restore defaults">↺</button>
+  </div>
+</div>
+
+<section>
+  <div class="section-head"><h2>14 · Focused Category III Equity AIFs</h2><span class="src">All options from Centricity Reckoner — May 2026 · Slides 44–55</span></div>
+
+  <div class="pms-search-wrap no-print" style="margin:6px 0 14px 0">
+    <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--lgrey);border-left:5px solid var(--gold);padding:10px 14px;border-radius:2px">
+      <span style="font-size:18px;color:var(--gold)">🔍</span>
+      <input id="pmsSearch" type="text" placeholder="Type a fund name — e.g. 'Motilal', 'Carnelian', 'Kotak', 'Buoyant', 'Alchemy', 'Emkay' ..." style="flex:1;border:none;outline:none;font-family:Cambria;font-size:14px;background:transparent;color:#000;padding:4px 0"/>
+      <span id="pmsSearchCount" style="font-size:11px;color:#555;letter-spacing:0.5px"></span>
+      <button onclick="document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px">Clear</button>
+    </div>
+  </div>
+
+  <div id="pmsChecks" class="pms-checks no-print" style="display:none;margin:0 0 18px 0;background:#FAFAFA;border:1px solid var(--lgrey);padding:12px 16px;border-radius:2px">
+    <div style="font-size:11px;font-weight:bold;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Tick to view this Cat III Equity AIF</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px 18px;align-items:center">
+      <label class="pms-check-label" data-name="motilal-founders" data-search="motilal oswal founders fund series vii cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="motilal-founders" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Motilal Oswal Founders Fund VII</b></span></label>
+      <label class="pms-check-label" data-name="carnelian-bharat" data-search="carnelian bharat amritkaal fund cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="carnelian-bharat" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Carnelian Bharat Amritkaal Fund</b></span></label>
+      <label class="pms-check-label" data-name="kotak-iconic" data-search="kotak iconic fund ii cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="kotak-iconic" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Kotak Iconic Fund II</b></span></label>
+      <label class="pms-check-label" data-name="buoyant-aif" data-search="buoyant capital opportunities strategy cat iii aif khivasara mistry" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="buoyant-aif" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Buoyant Capital – Opportunities</b></span></label>
+      <label class="pms-check-label" data-name="singularity-eq" data-search="singularity equity fund 1 cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="singularity-eq" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Singularity Equity Fund 1</b></span></label>
+      <label class="pms-check-label" data-name="icici-alpha" data-search="icici prudential alpha opportunities cat iii aif" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="icici-alpha" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>ICICI Pru Alpha Opportunities</b></span></label>
+      <label class="pms-check-label" data-name="sageone-growth" data-search="sageone flagship growth oe fund scheme 3 cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="sageone-growth" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>SageOne Flagship Growth OE</b></span></label>
+      <label class="pms-check-label" data-name="alchemy-lot" data-search="alchemy leaders of tomorrow cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="alchemy-lot" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Alchemy Leaders of Tomorrow</b></span></label>
+      <label class="pms-check-label" data-name="alchemy-ltv" data-search="alchemy long term ventures fund series 3 cat iii hiren ved data centres ai defence semiconductors" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="alchemy-ltv" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Alchemy Long Term Ventures 3</b></span></label>
+      <label class="pms-check-label" data-name="karma-jasmine" data-search="karma capital jasmine fund cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="karma-jasmine" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Karma Capital Jasmine Fund</b></span></label>
+      <label class="pms-check-label" data-name="emkay-stars" data-search="emkay emerging stars fund series vii cat iii golden decade sonthalia" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="emkay-stars" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Emkay Emerging Stars VII</b></span></label>
+      <label class="pms-check-label" data-name="vedartha" data-search="vedartha india opportunities fund series 1 cat iii" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="vedartha" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Vedartha India Opportunities I</b></span></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px">
+      <button onclick="document.querySelectorAll('.pms-check').forEach(c=>c.checked=false);document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 12px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px;letter-spacing:0.5px">Clear all</button>
+    </div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+    <div class="card pms-card" data-name="motilal-founders"><img src="reckoner-cat3eq-motilal-founders-vii.png" alt="Motilal Oswal Founders Fund Series VII" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="carnelian-bharat"><img src="reckoner-cat3eq-carnelian-bharat-amritkaal.png" alt="Carnelian Bharat Amritkaal Fund" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="kotak-iconic"><img src="reckoner-cat3eq-kotak-iconic-fund-ii.png" alt="Kotak Iconic Fund II" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="buoyant-aif"><img src="reckoner-cat3eq-buoyant-opportunities.png" alt="Buoyant Capital - Opportunities Strategy (CAT III AIF)" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="singularity-eq"><img src="reckoner-cat3eq-singularity-equity-fund-1.png" alt="Singularity Equity Fund 1" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="icici-alpha"><img src="reckoner-cat3eq-icici-pru-alpha-opportunities.png" alt="ICICI Prudential Alpha Opportunities" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="sageone-growth"><img src="reckoner-cat3eq-sageone-flagship-growth.png" alt="SageOne Flagship Growth OE Fund Scheme 3" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="alchemy-lot"><img src="reckoner-cat3eq-alchemy-leaders-of-tomorrow.png" alt="Alchemy Leaders of Tomorrow" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="alchemy-ltv"><img src="reckoner-cat3eq-alchemy-ltv-series-3.png" alt="Alchemy Long Term Ventures Fund Series 3" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="karma-jasmine"><img src="reckoner-cat3eq-karma-jasmine-fund.png" alt="Karma Capital Jasmine Fund" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="emkay-stars"><img src="reckoner-cat3eq-emkay-emerging-stars-vii.png" alt="Emkay Emerging Stars Fund Series VII" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="vedartha"><img src="reckoner-cat3eq-vedartha-india-opp-i.png" alt="Vedartha India Opportunities Fund Series 1" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+  </div>
+
+  <div id="pmsNoResults" style="display:none;text-align:center;padding:30px;color:#888;font-style:italic"></div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>Monthly Partner Engagement Dashboard · Confidential · For Internal & Partner Use Only</div>
+  <div style="margin-top:6px">This dashboard is informational. Investment products carry market risks; please read all scheme-related documents carefully. Past performance is not indicative of future returns. Centricity Financial Distribution Pvt. Ltd. · ARN 189274.</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+function filterPms(){
+  const q = (document.getElementById('pmsSearch').value || '').toLowerCase().trim();
+  const panel = document.getElementById('pmsChecks');
+  const labels = document.querySelectorAll('.pms-check-label');
+  const cards = document.querySelectorAll('.pms-card');
+  let labelMatches = 0;
+  labels.forEach(l=>{
+    const hay = (l.dataset.search || '') + ' ' + l.textContent.toLowerCase();
+    const show = q && hay.includes(q);
+    l.style.display = show ? '' : 'none';
+    if(show) labelMatches++;
+    if(!show){ const cb=l.querySelector('input.pms-check'); if(cb) cb.checked=false; }
+  });
+  panel.style.display = (q && labelMatches > 0) ? '' : 'none';
+  const ticked = Array.from(document.querySelectorAll('.pms-check:checked')).map(c=>c.dataset.name);
+  let visible = 0;
+  cards.forEach(c=>{ const show = ticked.includes(c.dataset.name); c.style.display = show?'':'none'; if(show) visible++; });
+  const count = document.getElementById('pmsSearchCount');
+  if(count){
+    if(!q) count.textContent='Type a name to start';
+    else if(labelMatches===0) count.textContent='No fund matches';
+    else if(ticked.length===0) count.textContent=labelMatches+' option(s) — tick to view';
+    else count.textContent=visible+' showing';
+  }
+  const empty = document.getElementById('pmsNoResults');
+  if(empty){
+    if(!q){ empty.style.display='block'; empty.textContent='↑ Type a fund name in the search bar above to see your options.'; }
+    else if(labelMatches===0){ empty.style.display='block'; empty.textContent='No Cat III Equity AIF matches "'+q+'". Try a different search term.'; }
+    else if(ticked.length===0){ empty.style.display='block'; empty.textContent='↑ Tick the box next to the fund name to view its reckoner slide.'; }
+    else empty.style.display='none';
+  }
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const s=document.getElementById('pmsSearch'); if(s) s.addEventListener('input', filterPms);
+  document.querySelectorAll('.pms-check').forEach(c=>c.addEventListener('change', filterPms));
+  filterPms();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>11 · Focused Equity PMS — Centricity</title>
+<meta name="viewport" content="width=1280"/>
+<link rel="stylesheet" href="dashboard-style.css"/>
+<link rel="stylesheet" href="pastel-theme.css"/>
+</head>
+<body class="view-mode pastel" data-page="11-focused-equity-pms">
+
+<div class="topbar">
+  <div class="brand">
+    <img class="logo" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+    <span class="divider"></span>
+    <span class="title">11 · FOCUSED EQUITY PMS</span>
+  </div>
+  <div class="actions">
+    <a class="back-btn" href="Monthly_Partner_Engagement_Dashboard.html">← Home</a>
+    <button id="editBtn" onclick="toggleEdit()">✎ Edit Mode</button>
+    <button onclick="window.print()">🖨 Print</button>
+    <button onclick="saveLocal()">💾 Save</button>
+    <button onclick="resetAll()" title="Restore defaults">↺</button>
+  </div>
+</div>
+
+<section>
+  <div class="section-head"><h2>11 · Focused Equity PMS</h2><span class="src">All options from Centricity Reckoner — May 2026 · Slides 20–40 · As on 30-Apr-2026</span></div>
+
+  <!-- ===== Search bar ===== -->
+  <div class="pms-search-wrap no-print" style="margin:6px 0 14px 0">
+    <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--lgrey);border-left:5px solid var(--gold);padding:10px 14px;border-radius:2px">
+      <span style="font-size:18px;color:var(--gold)">🔍</span>
+      <input id="pmsSearch" type="text" placeholder="Type a PMS name or category — e.g. 'Buoyant', 'Carnelian', 'large cap', 'multi cap', 'mid cap', 'ICICI' ..." style="flex:1;border:none;outline:none;font-family:Cambria;font-size:14px;background:transparent;color:#000;padding:4px 0"/>
+      <span id="pmsSearchCount" style="font-size:11px;color:#555;letter-spacing:0.5px"></span>
+      <button onclick="document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 10px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px">Clear</button>
+    </div>
+  </div>
+
+  <!-- ===== Checkbox filter (hidden until search matches) ===== -->
+  <div id="pmsChecks" class="pms-checks no-print" style="display:none;margin:0 0 18px 0;background:#FAFAFA;border:1px solid var(--lgrey);padding:12px 16px;border-radius:2px">
+    <div style="font-size:11px;font-weight:bold;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Tick to view this PMS strategy</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px 18px;align-items:center">
+      <label class="pms-check-label" data-name="icici-largecap" data-search="icici prudential largecap large cap strategy" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="icici-largecap" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>ICICI Pru Largecap Strategy</b> <span class="muted" style="font-size:11px">(Large Cap)</span></span></label>
+      <label class="pms-check-label" data-name="renaissance" data-search="renaissance opportunities portfolio large cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="renaissance" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Renaissance Opportunities Portfolio</b> <span class="muted" style="font-size:11px">(Large Cap)</span></span></label>
+      <label class="pms-check-label" data-name="unifi" data-search="unifi capital blended rangoli multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="unifi" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>UNIFI Capital Blended Rangoli</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="icici-contra" data-search="icici prudential contra strategy multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="icici-contra" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>ICICI Pru Contra Strategy</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="abakkus-allcap" data-search="abakkus all cap approach multi" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="abakkus-allcap" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Abakkus All Cap Approach</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="karma" data-search="karma wealth builder portfolio multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="karma" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Karma Wealth Builder Portfolio</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="stallion" data-search="stallion asset core fund portfolio multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="stallion" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Stallion Asset Core Fund</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="buoyant" data-search="buoyant capital opportunities strategy multi cap khivasara mistry" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="buoyant" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Buoyant Capital – Opportunities</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="motilal-founders" data-search="motilal oswal founders portfolio multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="motilal-founders" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Motilal Oswal Founders Portfolio</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="girik" data-search="girik multicap growth equity strategy multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="girik" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Girik Multicap Growth Equity</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="aaa-india" data-search="aaa india opportunity plan fund multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="aaa-india" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>AAA India Opportunity Plan Fund</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="aditya-birla" data-search="aditya birla sun life india special opportunities portfolio multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="aditya-birla" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Aditya Birla SL India Special Opp</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="negen" data-search="negen capital special situations dynamic allocation fund multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="negen" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Negen Capital – Special Situations</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="icici-value" data-search="icici prudential value strategy multi cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="icici-value" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>ICICI Pru Value Strategy</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="emkay-golden" data-search="emkay golden decade pms multi cap sonthalia" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="emkay-golden" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Emkay Golden Decade PMS</b> <span class="muted" style="font-size:11px">(Multi Cap)</span></span></label>
+      <label class="pms-check-label" data-name="icici-pipe" data-search="icici prudential pipe strategy mid small cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="icici-pipe" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>ICICI Pru PIPE Strategy</b> <span class="muted" style="font-size:11px">(Mid & Small Cap)</span></span></label>
+      <label class="pms-check-label" data-name="abakkus-emerging" data-search="abakkus emerging opportunities approach mid small cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="abakkus-emerging" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Abakkus Emerging Opp Approach</b> <span class="muted" style="font-size:11px">(Mid & Small Cap)</span></span></label>
+      <label class="pms-check-label" data-name="sageone" data-search="sageone core portfolio mid small cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="sageone" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>SageOne Core Portfolio</b> <span class="muted" style="font-size:11px">(Mid & Small Cap)</span></span></label>
+      <label class="pms-check-label" data-name="carnelian" data-search="carnelian shift strategy mid small cap bahety pharma engineering" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="carnelian" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Carnelian Shift Strategy</b> <span class="muted" style="font-size:11px">(Mid & Small Cap)</span></span></label>
+      <label class="pms-check-label" data-name="burman" data-search="burman capital management pms mid small cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="burman" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>Burman Capital Management PMS</b> <span class="muted" style="font-size:11px">(Mid & Small Cap)</span></span></label>
+      <label class="pms-check-label" data-name="tcg" data-search="tcg transformative growth portfolio mid small cap" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" class="pms-check" data-name="tcg" style="width:18px;height:18px;accent-color:#BD9568;cursor:pointer"/><span><b>TCG Transformative Growth</b> <span class="muted" style="font-size:11px">(Mid & Small Cap)</span></span></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px">
+      <button onclick="document.querySelectorAll('.pms-check').forEach(c=>c.checked=false);document.getElementById('pmsSearch').value='';filterPms();" style="background:#000;color:var(--gold);border:1px solid var(--gold);padding:5px 12px;font-family:Cambria;cursor:pointer;font-size:11px;border-radius:2px;letter-spacing:0.5px">Clear all</button>
+    </div>
+    <div style="font-size:10.5px;color:#666;margin-top:8px">Nothing appears until you tick a name. Tick one or more PMS to view their reckoner slide.</div>
+  </div>
+
+  <div id="pmsList" style="display:flex;flex-direction:column;gap:18px">
+    <div class="card pms-card" data-name="icici-largecap" data-pms="icici prudential largecap large cap strategy"><img src="reckoner-eqpms-icici-pru-largecap.png" alt="ICICI Prudential Largecap Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="renaissance" data-pms="renaissance opportunities portfolio large cap"><img src="reckoner-eqpms-renaissance-opportunities.png" alt="Renaissance Opportunities Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="unifi" data-pms="unifi capital blended rangoli multi cap"><img src="reckoner-eqpms-unifi-blended-rangoli.png" alt="UNIFI Capital Blended Rangoli" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="icici-contra" data-pms="icici prudential contra strategy multi cap"><img src="reckoner-eqpms-icici-pru-contra.png" alt="ICICI Prudential Contra Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="abakkus-allcap" data-pms="abakkus all cap approach multi"><img src="reckoner-eqpms-abakkus-all-cap.png" alt="Abakkus All Cap Approach" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="karma" data-pms="karma wealth builder portfolio multi cap"><img src="reckoner-eqpms-karma-wealth-builder.png" alt="Karma Wealth Builder Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="stallion" data-pms="stallion asset core fund portfolio multi cap"><img src="reckoner-eqpms-stallion-core-fund.png" alt="Stallion Asset Core Fund Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="buoyant" data-pms="buoyant capital opportunities strategy multi cap khivasara mistry"><img src="reckoner-eqpms-buoyant-opportunities.png" alt="Buoyant Capital – Opportunities Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="motilal-founders" data-pms="motilal oswal founders portfolio multi cap"><img src="reckoner-eqpms-motilal-oswal-founders.png" alt="Motilal Oswal Founders Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="girik" data-pms="girik multicap growth equity strategy multi cap"><img src="reckoner-eqpms-girik-multicap-growth.png" alt="Girik Multicap Growth Equity Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="aaa-india" data-pms="aaa india opportunity plan fund multi cap"><img src="reckoner-eqpms-aaa-india-opportunity.png" alt="AAA India Opportunity Plan Fund" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="aditya-birla" data-pms="aditya birla sun life india special opportunities portfolio multi cap"><img src="reckoner-eqpms-aditya-birla-india-special-opp.png" alt="Aditya Birla Sun Life India Special Opportunities Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="negen" data-pms="negen capital special situations dynamic allocation fund multi cap"><img src="reckoner-eqpms-negen-special-situations.png" alt="Negen Capital - Special Situations and Dynamic Allocation Fund" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="icici-value" data-pms="icici prudential value strategy multi cap"><img src="reckoner-eqpms-icici-pru-value.png" alt="ICICI Prudential Value Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="emkay-golden" data-pms="emkay golden decade pms multi cap sonthalia"><img src="reckoner-eqpms-emkay-golden-decade.png" alt="Emkay Golden Decade PMS" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="icici-pipe" data-pms="icici prudential pipe strategy mid small cap"><img src="reckoner-eqpms-icici-pru-pipe.png" alt="ICICI Prudential PIPE Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="abakkus-emerging" data-pms="abakkus emerging opportunities approach mid small cap"><img src="reckoner-eqpms-abakkus-emerging-opp.png" alt="Abakkus Emerging Opportunities Approach" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="sageone" data-pms="sageone core portfolio mid small cap"><img src="reckoner-eqpms-sageone-core-portfolio.png" alt="SageOne Core Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="carnelian" data-pms="carnelian shift strategy mid small cap bahety pharma engineering"><img src="reckoner-eqpms-carnelian-shift.png" alt="Carnelian Shift Strategy" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="burman" data-pms="burman capital management pms mid small cap"><img src="reckoner-eqpms-burman-capital.png" alt="Burman Capital Management PMS" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+    <div class="card pms-card" data-name="tcg" data-pms="tcg transformative growth portfolio mid small cap"><img src="reckoner-eqpms-tcg-transformative-growth.png" alt="TCG Transformative Growth Portfolio" style="width:100%;height:auto;display:block;border-radius:2px"/></div>
+  </div>
+
+  <div id="pmsNoResults" style="display:none;text-align:center;padding:30px;color:#888;font-style:italic"></div>
+</section>
+
+<footer>
+  <img class="logo-footer" src="centricity-logo.png" alt="Centricity — Together Forward"/>
+  <div>Monthly Partner Engagement Dashboard · Confidential · For Internal & Partner Use Only</div>
+  <div style="margin-top:6px">This dashboard is informational. Investment products carry market risks; please read all scheme-related documents carefully. Past performance is not indicative of future returns. Centricity Financial Distribution Pvt. Ltd. · ARN 189274.</div>
+</footer>
+
+<script src="dashboard-script.js"></script>
+<script>
+function filterPms(){
+  const q = (document.getElementById('pmsSearch').value || '').toLowerCase().trim();
+  const panel = document.getElementById('pmsChecks');
+  const labels = document.querySelectorAll('.pms-check-label');
+  const cards = document.querySelectorAll('.pms-card');
+
+  let labelMatches = 0;
+  labels.forEach(l=>{
+    const hay = (l.dataset.search || '') + ' ' + l.textContent.toLowerCase();
+    const show = q && hay.includes(q);
+    l.style.display = show ? '' : 'none';
+    if(show) labelMatches++;
+    if(!show){
+      const cb = l.querySelector('input.pms-check');
+      if(cb) cb.checked = false;
+    }
+  });
+  panel.style.display = (q && labelMatches > 0) ? '' : 'none';
+
+  const ticked = Array.from(document.querySelectorAll('.pms-check:checked')).map(c=>c.dataset.name);
+  let visible = 0;
+  cards.forEach(c=>{
+    const show = ticked.includes(c.dataset.name);
+    c.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+
+  const count = document.getElementById('pmsSearchCount');
+  if(count){
+    if(!q){ count.textContent = 'Type a name to start'; }
+    else if(labelMatches === 0){ count.textContent = 'No PMS matches'; }
+    else if(ticked.length === 0){ count.textContent = labelMatches + ' option(s) — tick to view'; }
+    else { count.textContent = visible + ' showing'; }
+  }
+  const empty = document.getElementById('pmsNoResults');
+  if(empty){
+    if(!q){
+      empty.style.display = 'block';
+      empty.textContent = '↑ Type a PMS name or category in the search bar above (e.g. "Buoyant", "Carnelian", "large cap") to see your options.';
+    } else if(labelMatches === 0){
+      empty.style.display = 'block';
+      empty.textContent = 'No PMS option matches "' + q + '". Try a different search term.';
+    } else if(ticked.length === 0){
+      empty.style.display = 'block';
+      empty.textContent = '↑ Tick the box next to the PMS name to view its reckoner slide.';
+    } else {
+      empty.style.display = 'none';
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+  const s = document.getElementById('pmsSearch');
+  if(s) s.addEventListener('input', filterPms);
+  document.querySelectorAll('.pms-check').forEach(c=>c.addEventListener('change', filterPms));
+  filterPms();
+});
+</script>
+</body>
+</html>
